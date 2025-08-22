@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Ремонт автомобилей</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="main-header">
+  <div class="container">
+
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Логотип" class="logo">
+
+    <nav class="nav-menu">
+      <a href="#home">ГЛАВНАЯ</a>
+      <a href="#about">О НАС</a>
+      <a href="#services">УСЛУГИ</a>
+      <a href="#request">ЗАЯВКА</a>
+      <a href="#contact">КОНТАКТЫ</a>
+    </nav>
+
+    <div class="burger" id="burger" onclick="toggleMenu()">
+        <img src="{{ url_for('static', filename='images/menu_burger.svg') }}" alt="Меню" />
+    </div>
+
+  </div>  
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">ГЛАВНАЯ</a>
+    <a href="#about">О НАС</a>
+    <a href="#services">УСЛУГИ</a>
+    <a href="#request">ЗАЯВКА</a>
+    <a href="#contact">КОНТАКТЫ</a>
+  </div>
+
+</header>
+
+
+
+<!-- ГЛАВНАЯ -->
+<section id="home">
+    <div class="home-text">
+        <p class="home_sub">Будь в безопасности на дороге</p>
+        <p class="home_sub1">При малейшей поломке автомобиля важно<br />
+        сразу обратиться к специалисту!</p>
+        <p class="home_sub2">Специализируемся на ремонте отечественных, европейских и японских авто</p>
+        <p class="home_sub3">ЧАСЫ РАБОТЫ С ПН-ПТ: С 8:00-18:00<br />
+        С СБ-ВС: С 9:30-16:00<br />
+        г.Челябинск, ул. Магнитогорская 120</p>
+    </div>
+
+    <button class="btn_contact" onclick="location.href='#request'">СВЯЖИТЕСЬ С НАМИ</button>
+
+</section>
+
+<!-- О НАС -->
+<section id="about" class="about-section">
+    <h2>О НАС</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p class="about_sub">Эксперты и мастера<br/>
+            своего дела</p>
+            <p class="about_sub1">Наша команда профессионалов<br/>
+            всегда ответственно подходит<br/>  
+            к каждому клиенту</p>
+            <ul class="custom-list">
+                <li>Быстрое обслуживание – ремонт и<br/>диагностика в кратчайшие сроки</li>
+                <li>Прозрачные цены – четкие расценки<br/>без скрытых платежей и переплат</li>
+                <li>Оригинальные запчасти – используем<br/>только качественные детали</li>
+                <li>Гарантия на работы – предоставляем<br/>официальную гарантию на все виды ремонта</li>
+            </ul>
+        </div>
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/about_photo.png') }}" alt="О нас изображение" />
+        </div>
+    </div>
+    
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+    <h2>УСЛУГИ</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/serv1.png') }}" alt="Услуга 1">
+            <h3>Диагностика</h3>
+            <p>Компьютерная и визуальная проверка
+                всех систем авто для точного выявления неисправностей. 
+                Помогает избежать дорогостоящего ремонта в будущем.
+            </p>
+        </div>
+        
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/serv2.png') }}" alt="Услуга 2">
+            <h3>Шиномонтаж</h3>
+            <p>Сезонная замена резины, ремонт проколов, балансировка колес для плавного хода и увеличения срока службы шин.</p>
+        </div>
+        
+        <div class="service-card">
+            <img src="{{ url_for('static', filename='images/serv3.png') }}" alt="Услуга 3">
+            <h3>Кузовной ремонт</h3>
+            <p>Устранение вмятин, царапин, ржавчины и профессиональная покраска с подбором цвета по VIN-коду.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ЗАЯВКА -->
+<section id="request"class="request-section">
+   <div class="request-banner"></div>
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Оставить заявку</h2>
+            <p class="form-subtitle">И мы свяжемся с вами в рабочее время, чтобы обсудить дальнейшие детали</p>
+            <form id="contactForm" action="/submit" method="post">
+                <p>Имя <span class="required-star">*</span></p>
+                <input type="text" name="name" required>
+
+                <p>Номер телефона <span class="required-star">*</span></p>
+                <input type="text" name="phone" required>
+
+                <p>Краткое описание проблемы <span class="required-star">*</span></p>
+                <textarea name="description" required></textarea>
+
+                <button type="submit" class="submit-btn">Отправить</button>
+            </form>
+                <div id="thankYouMessage" style="display: none; margin-top: 15px; color: green; font-weight: 500;">
+                    Спасибо! Ваша заявка отправлена.
+                </div>
+        </div>
+
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contact" class="contact-section">
+    <div class="contact-list">
+        <div class="contact-left">
+            <h2>СВЯЖИТЕСЬ С НАМИ</h2>
+            <p class="accent">Нужна помощь или консультация?</p>
+            <p>Мы работаем все дни недели<br>
+                ПН-ПТ: с 8:00-18:00<br>
+                СБ-ВС: с 9:30-16:00</p>
+            <p class="accent">Адрес</p>
+            <p>г. Челябинск, ул. Магнитогорская 120</p>
+            <p class="accent">Телефон</p>
+            <p>234-871-24-14</p>
+            <p class="accent">Email</p>
+            <p>checarsrepair@list.ru</p>
+        </div>
+
+        <div class="contact-map">
+             <iframe src="https://yandex.ru/map-widget/v1/-/CHDCqPpS"
+                width="840"
+                height="570"
+                frameborder="0"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <h2 class="faq-title">ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+
+  <div class="faq-container">
+    <!-- Вопрос 1 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="faq-number">1.</span>
+        <span class="faq-text">Как часто нужно проходить техобслуживание автомобиля?</span>
+        <img src="static/images/vector.svg" alt="Toggle" class="faq-toggle">
+      </div>
+      <div class="faq-answer">
+        Рекомендуется проводить ТО каждые 10 000–15 000 км или раз в год (в зависимости от того, что наступит раньше).
+        Точный интервал указан в руководстве по эксплуатации вашего авто.
+      </div>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="faq-number">2.</span>
+        <span class="faq-text">Сколько времени занимает диагностика?</span>
+        <img src="static/images/vector.svg" alt="Toggle" class="faq-toggle">
+      </div>
+      <div class="faq-answer">
+        Стандартная компьютерная диагностика занимает 30–60 минут. Если требуется углубленная проверка (например, двигателя или подвески), время может увеличиться до 1,5–2 часов.
+      </div>
+    </div>
+
+    <!-- Вопрос 3 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="faq-number">3.</span>
+        <span class="faq-text">Даете ли вы гарантию на ремонт?</span>
+        <img src="static/images/vector.svg" alt="Toggle" class="faq-toggle">
+      </div>
+      <div class="faq-answer">
+        Да, мы предоставляем гарантию до 1 года на работы и запчасти (срок зависит от вида ремонта). Все условия прописываются в договоре.
+      </div>
+    </div>
+
+    <!-- Вопрос 4 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="faq-number">4.</span>
+        <span class="faq-text">Можно ли приехать без записи?</span>
+        <img src="static/images/vector.svg" alt="Toggle" class="faq-toggle">
+      </div>
+      <div class="faq-answer">
+        Да, но с записью приоритет – вас примут в назначенное время без очереди. В экстренных случаях (например, при серьезной поломке) постараемся помочь сразу.
+      </div>
+    </div>
+
+    <!-- Вопрос 5 -->
+    <div class="faq-item">
+      <div class="faq-question">
+        <span class="faq-number">5.</span>
+        <span class="faq-text">Как понять, что пора менять тормозные колодки?</span>
+        <img src="static/images/vector.svg" alt="Toggle" class="faq-toggle">
+      </div>
+      <div class="faq-answer">
+        Признаки износа: скрип при торможении, увеличение тормозного пути, биение педали. Также проверьте толщину колодок – при 3–4 мм их стоит заменить.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer class="footer-container">
+    <div class="footer-section">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Логотип" class="logo">
+        <p>© 2025 Auto Ремонт Челябинск. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
